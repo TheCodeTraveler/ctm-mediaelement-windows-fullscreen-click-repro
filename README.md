@@ -2,7 +2,7 @@
 
 On Windows, the full-screen button of `CommunityToolkit.Maui.MediaElement` chooses between enter and leave by looking at the window, not at the video. When the app puts its own window in or out of full screen (a kiosk app, its own full-screen key), the button does the opposite of what it shows.
 
-- CI: [run that proves it](RUN_LINK_PLACEHOLDER)
+- CI: [Actions runs](https://github.com/TheCodeTraveler/ctm-mediaelement-windows-fullscreen-click-repro/actions)
 - Upstream issue: ISSUE_LINK_PLACEHOLDER
 
 ## Run it
