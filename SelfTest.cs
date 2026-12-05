@@ -11,8 +11,8 @@ using Microsoft.UI.Xaml.Media;
 
 namespace FullScreenClickRepro;
 
-// Clicks MediaElement's own full-screen button (the template's FullWindowButton) through UI Automation, as Narrator, the keyboard and the
-// toolkit's device tests do, and records the window's presenter and where the video is after every step.
+// Clicks MediaElement's own full-screen button (the template's FullWindowButton) through UI Automation, as Narrator and the toolkit's
+// device tests do, and records the window's presenter and where the video is after every step.
 static class SelfTest
 {
 	const string FullWindowButtonName = "FullWindowButton";

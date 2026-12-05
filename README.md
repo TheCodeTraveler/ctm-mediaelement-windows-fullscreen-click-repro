@@ -2,8 +2,8 @@
 
 On Windows, the full-screen button of `CommunityToolkit.Maui.MediaElement` chooses between enter and leave by looking at the window, not at the video. When the app puts its own window in or out of full screen (a kiosk app, its own full-screen key), the button does the opposite of what it shows.
 
-- CI: [Actions runs](https://github.com/TheCodeTraveler/ctm-mediaelement-windows-fullscreen-click-repro/actions)
-- Upstream issue: ISSUE_LINK_PLACEHOLDER
+- CI: [run 47469199049](https://github.com/TheCodeTraveler/ctm-mediaelement-windows-fullscreen-click-repro/actions/runs/47469199049) (green: both jobs pass)
+- Issue: [CommunityToolkit/Maui#3498](https://github.com/CommunityToolkit/Maui/issues/3498)
 
 ## Run it
 
@@ -13,7 +13,7 @@ On Windows x64, with the .NET SDK from `global.json` and the MAUI workload (`dot
 .\eng\repro.ps1
 ```
 
-It builds the app, runs the three scenarios and checks the results. It exits with 1 if any scenario does not match.
+It builds the app, runs the three scenarios and checks the results. It passes when both bug scenarios show the bug and the control is correct; otherwise it exits with 1.
 
 ## Try it by hand
 
@@ -28,7 +28,7 @@ Build with `.\eng\repro.ps1 -Phase Build`, then start `bin\Release\app\FullScree
 
 ## Scenarios
 
-The app tests itself at startup when `REPRO_SCENARIO` is set. It finds MediaElement's `FullWindowButton` in the transport controls and clicks it through UI Automation (`IInvokeProvider.Invoke`, as Narrator and the keyboard do). After each step it writes the window's presenter (`AppWindow.Presenter.Kind`), where the video is (in the page, or in MediaElement's full-screen popup), the video and screen sizes, the button's icon and the clicks it received to `results/<scenario>/results.json`.
+The app tests itself at startup when `REPRO_SCENARIO` is set. It finds MediaElement's `FullWindowButton` in the transport controls and clicks it through UI Automation (`IInvokeProvider.Invoke`, as Narrator does). After each step it writes the window's presenter (`AppWindow.Presenter.Kind`), where the video is (in the page, or in MediaElement's full-screen popup), the video and screen sizes, the button's icon and the clicks it received to `results/<scenario>/results.json`.
 
 | Scenario | What the app does | Observed with 12.0.0 (checked by CI) | Expected |
 | --- | --- | --- | --- |
